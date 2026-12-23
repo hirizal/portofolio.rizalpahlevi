@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Project — Noor Rizal Pahlevi</title>
+  <title>Noor Rizal Pahlevi — Portfolio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,103 +11,65 @@
     <header class="top-bar">
       <nav class="bracket-nav" aria-label="Navigasi utama">
         <a href="index.html">[ HOME ]</a>
-        <a href="projects.html">[ MY PROJECT ]</a>
-        <a href="CV NOOR RIZAL PAHLEVI-NEW.pdf">Download CV</a>
+        <a href="CV NOOR RIZAL PAHLEVI-NEW.pdf">[ DOWNLOAD CV ]</a>
         <a href="contact.html">[ CONTACT ]</a>
         <a href="About.html">[ ABOUT ]</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="sketch-btn" id="menuStyleBtn">Menu</button>
-        <button type="button" class="sketch-btn dots-btn" id="dotsMenuBtn" aria-expanded="false" aria-label="Menu fitur">
+        <button type="button" class="sketch-btn" id="toggleStyleBtn">Toggle Style</button>
+        <button type="button" class="sketch-btn dots-btn" id="dotsMenuBtn" aria-expanded="false" aria-label="My Project">
           <span></span><span></span><span></span><span></span>
         </button>
         <div class="feature-menu" id="featureMenu">
           <a href="projects.html">My Project</a>
-          <a href="https://kasir-nr-mart-16.streamlit.app/" target="_blank" rel="noopener">Kasir NR Mart</a>
-          <a href="About.html">About Me</a>
-          <a href="contact.html">Contact Form</a>
         </div>
       </div>
     </header>
 
-    <main class="sketch-box">
-      <h1>My Project</h1>
-      <div class="project-grid">
-        <article class="project-card">
-          <h3>Kasir NR Mart</h3>
-          <p>Aplikasi kasir Python &amp; Streamlit dengan pencarian harga otomatis, struk, stok gudang, dan MySQL.</p>
-          <a class="sketch-btn" href="https://kasir-nr-mart-16.streamlit.app/" target="_blank" rel="noopener">Buka Aplikasi</a>
-        </article>
-        <article class="project-card">
-          <h3>Web Portofolio</h3>
-          <p>Repositori utama di GitHub yang terhubung otomatis ke deployment Vercel.</p>
-          <a class="sketch-btn" href="https://github.com/hirizal/portofolio.rizalpahlevi" target="_blank" rel="noopener">Lihat Repo</a>
-        </article>
+    <section class="sketch-box hero-center">
+      <div class="avatar-ring">
+        <img src="foto%20web%20portofolio.jpg" alt="Foto Noor Rizal Pahlevi">
       </div>
-    </main>
-    <section class="card skill-card" aria-label="Daftar Skill">
-      <table>
-        <thead>
-          <tr>
-            <th>Skill</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <ul>
-                <li>HTML, CSS, JavaScript (Beginner)</li>
-                <li>Python, MySQL, GitHub (Beginner)</li>
-                <li>Servis Komputer dan Printer (Expert)</li>
-                <li>Manajemen Warehouse (Expert)</li>
-              </ul>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <h1 class="hero-name">Noor Rizal Pahlevi</h1>
+      <p class="hero-role">Web Development | Teknisi Printer Inkjet | Warehouse Operator</p>
     </section>
 
-    <footer class="site-footer">
-      <div class="social-row">
-        <a
-          href="https://www.linkedin.com/in/username-kamu"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-          title="LinkedIn"
-        >
-          <i class="bi bi-linkedin" aria-hidden="true"></i>
+    <main class="sketch-box justified-copy">
+      <h2>Tentang Saya</h2>
+      <p>
+        Halo, saya Noor Rizal Pahlevi, seorang pengembang web, teknisi printer inkjet, dan operator pergudangan yang berdomisili di Kota Mojokerto. Selain memiliki keahlian dalam pemrograman, saya juga terbiasa menangani perawatan serta perbaikan komputer dan printer.
+      </p>
+    </main>
+
+    <section class="sketch-box">
+      <h2>Skill</h2>
+      <div class="skill-grid">
+        <div class="skill-shape">HTML, CSS, JavaScript <small>Beginner</small></div>
+        <div class="skill-shape">Python, MySQL, GitHub <small>Beginner</small></div>
+        <div class="skill-shape">Servis Komputer &amp; Printer <small>Expert</small></div>
+        <div class="skill-shape">Manajemen Warehouse <small>Expert</small></div>
+      </div>
+
+      <div class="social-row" aria-label="Tautan media sosial">
+        <a class="social-link" href="https://wa.me/6285704616998" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.2 4.4 4.5-1.2A10 10 0 1 0 12 2zm5.5 14.3c-.2.6-1.3 1.1-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.3.8-.3h.6c.2 0 .5 0 .7.5.2.6.9 2.1 1 2.3.1.2.1.4 0 .6-.1.2-.2.3-.3.5-.1.1-.3.3-.4.5-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.1.5.2.6.4.1.2.1.8-.1 1.4z"/></svg>
+          WhatsApp
         </a>
-        <a
-          href="https://github.com/hirizal"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-          title="GitHub"
-        >
-          <i class="bi bi-github" aria-hidden="true"></i>
+        <a class="social-link" href="https://instagram.com/n.rizal.pahlevi/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 9.5A2.5 2.5 0 1 1 9.5 12 2.5 2.5 0 0 1 12 9.5z"/></svg>
+          Instagram
         </a>
-        <a
-          href="https://www.instagram.com/n.rizal.pahlevi/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Instagram"
-          title="Instagram"
-        >
-          <i class="bi bi-instagram" aria-hidden="true"></i>
+        <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.9 8.5H3.6V19h3.3V8.5zM5.2 4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13c0-3-1.6-4.7-4-4.7-1.8 0-2.7 1-3.2 1.7V8.5H10V19h3.2v-5.5c0-1.5.3-2.9 2.1-2.9s1.9 1.6 1.9 3V19h3.2v-6z"/></svg>
+          LinkedIn
         </a>
-        <a
-        href="https://api.whatsapp.com/send/?phone=6285704616998&text&type=phone_number&app_absent=0"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="WhatsApp"
-          title="WhatsApp"
-        >
-          <i class="bi bi-whatsapp" aria-hidden="true"></i>
+        <a class="social-link" href="https://github.com/hirizal" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7 1 .7 2v3c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+          GitHub
         </a>
-    <footer class="site-footer">
-      &copy; <span class="copyright-year">2026</span> Noor Rizal Pahlevi
-    </footer>
+      </div>
+    </section>
+    <footer class="site-footer">&copy; <span class="copyright-year">2026</span> Noor Rizal Pahlevi</footer>
   </div>
   <script src="script.js"></script>
 </body>

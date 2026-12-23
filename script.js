@@ -8,11 +8,9 @@
   });
 
   const toggleBtn = document.getElementById("toggleStyleBtn");
-  const savedStyle = localStorage.getItem("portfolioStyle");
-  if (savedStyle === "clean") {
+  if (localStorage.getItem("portfolioStyle") === "clean") {
     document.body.classList.add("clean-style");
   }
-
   if (toggleBtn) {
     toggleBtn.addEventListener("click", () => {
       const isClean = document.body.classList.toggle("clean-style");
@@ -28,7 +26,6 @@
       const open = featureMenu.classList.toggle("open");
       dotsBtn.setAttribute("aria-expanded", String(open));
     });
-
     document.addEventListener("click", (e) => {
       if (!featureMenu.contains(e.target) && !dotsBtn.contains(e.target)) {
         featureMenu.classList.remove("open");
