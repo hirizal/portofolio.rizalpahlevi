@@ -36,3 +36,21 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCopyrightYear();
   setupImageFallback();
 });
+
+const dotsBtn = document.getElementById("dotsMenuBtn");
+const featureMenu = document.getElementById("featureMenu");
+
+if (dotsBtn && featureMenu) {
+  dotsBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = featureMenu.classList.toggle("open");
+    dotsBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!featureMenu.contains(e.target) && !dotsBtn.contains(e.target)) {
+      featureMenu.classList.remove("open");
+      dotsBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+}
