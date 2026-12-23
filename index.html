@@ -1,38 +1,50 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Noor Rizal Pahlevi — Website Portofolio</title>
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-  />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Project — Noor Rizal Pahlevi</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="page-wrap">
-    <nav aria-label="Navigasi utama">
-      <a href="index.html">Home</a>
-      <a href="CV NOOR RIZAL PAHLEVI-NEW.pdf">Download CV</a>
-      <a href="contact.html">Contact</a>
-      <a href="About.html">About Me</a>
-      <a href="Project.html">My Project</a>
-    </nav>
-
-    <header class="card">
-      <img src="foto%20web%20portofolio.jpg" alt="Foto profil Noor Rizal Pahlevi" />
-      <h1>Noor Rizal Pahlevi</h1>
-      <p>Web Development | Teknisi Printer Inkjet | Warehouse Operator</p>
+    <header class="top-bar">
+      <nav class="bracket-nav" aria-label="Navigasi utama">
+        <a href="index.html">[ HOME ]</a>
+        <a href="projects.html">[ MY PROJECT ]</a>
+        <a href="CV NOOR RIZAL PAHLEVI-NEW.pdf">Download CV</a>
+        <a href="contact.html">[ CONTACT ]</a>
+        <a href="About.html">[ ABOUT ]</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="sketch-btn" id="menuStyleBtn">Menu</button>
+        <button type="button" class="sketch-btn dots-btn" id="dotsMenuBtn" aria-expanded="false" aria-label="Menu fitur">
+          <span></span><span></span><span></span><span></span>
+        </button>
+        <div class="feature-menu" id="featureMenu">
+          <a href="projects.html">My Project</a>
+          <a href="https://kasir-nr-mart-16.streamlit.app/" target="_blank" rel="noopener">Kasir NR Mart</a>
+          <a href="About.html">About Me</a>
+          <a href="contact.html">Contact Form</a>
+        </div>
+      </div>
     </header>
-        <link rel="stylesheet" href="style.css" /> <!-- Menghubungkan file CSS eksternal ke HTML -->
-    <article class="card">
-      <h2>Tentang Saya</h2>
-      <p>
-        Halo, saya Noor Rizal Pahlevi seorang web development, Teknisi Printer Inkjet, dan warehouse operator yang berdomisili di Kota Mojokerto. Selain memiliki keahlian dalam pemrograman, saya juga memiliki keahlian dalam memperbaiki komputer dan printer.
-      </p>
-    </article>
 
+    <main class="sketch-box">
+      <h1>My Project</h1>
+      <div class="project-grid">
+        <article class="project-card">
+          <h3>Kasir NR Mart</h3>
+          <p>Aplikasi kasir Python &amp; Streamlit dengan pencarian harga otomatis, struk, stok gudang, dan MySQL.</p>
+          <a class="sketch-btn" href="https://kasir-nr-mart-16.streamlit.app/" target="_blank" rel="noopener">Buka Aplikasi</a>
+        </article>
+        <article class="project-card">
+          <h3>Web Portofolio</h3>
+          <p>Repositori utama di GitHub yang terhubung otomatis ke deployment Vercel.</p>
+          <a class="sketch-btn" href="https://github.com/hirizal/portofolio.rizalpahlevi" target="_blank" rel="noopener">Lihat Repo</a>
+        </article>
+      </div>
+    </main>
     <section class="card skill-card" aria-label="Daftar Skill">
       <table>
         <thead>
@@ -93,10 +105,10 @@
         >
           <i class="bi bi-whatsapp" aria-hidden="true"></i>
         </a>
-      </div>
-      <p class="copyright-line">Copyright &copy; 2026 Noor Rizal Pahlevi.</p>
+    <footer class="site-footer">
+      &copy; <span class="copyright-year">2026</span> Noor Rizal Pahlevi
     </footer>
   </div>
-  <script src="script.js"></script> <!-- Memuat logika JavaScript setelah elemen HTML siap -->
+  <script src="script.js"></script>
 </body>
 </html>

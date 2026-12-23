@@ -8,15 +8,29 @@
 </head>
 <body>
   <div class="page-wrap">
-    <nav class="top-nav">
-      <a href="index.html">Home</a>
-      <a href="CV NOOR RIZAL PAHLEVI-NEW.pdf">Download CV</a>
-      <a href="contact.html">Contact</a>
-      <a href="About.html">About Me</a>
-      <a href="Project.html">My Project</a>
-    </nav>
+    <header class="top-bar">
+      <nav class="bracket-nav" aria-label="Navigasi utama">
+        <a href="index.html">[ HOME ]</a>
+        <a href="projects.html">[ MY PROJECT ]</a>
+        <a href="CV NOOR RIZAL PAHLEVI-NEW.pdf">Download CV</a>
+        <a href="contact.html">[ CONTACT ]</a>
+        <a href="About.html">[ ABOUT ]</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="sketch-btn" id="toggleStyleBtn">Toggle Style</button>
+        <button type="button" class="sketch-btn dots-btn" id="dotsMenuBtn" aria-expanded="false" aria-label="Menu fitur">
+          <span></span><span></span><span></span><span></span>
+        </button>
+        <div class="feature-menu" id="featureMenu">
+          <a href="projects.html">My Project</a>
+          <a href="https://kasir-nr-mart-16.streamlit.app/" target="_blank" rel="noopener">Kasir NR Mart</a>
+          <a href="About.html">About Me</a>
+          <a href="contact.html">Contact Form</a>
+        </div>
+      </div>
+    </header>
 
-    <main class="card about-text">
+    <main class="sketch-box justified-copy">
       <h1>About Me</h1>
       <p>
         Halo, saya Noor Rizal Pahlevi, seorang pengembang web pemula, teknisi printer inkjet, dan operator pergudangan yang berdomisili di Kota Mojokerto. Selain memiliki ketertarikan pada pemrograman web, saya juga terbiasa menangani perawatan serta perbaikan komputer dan printer.
@@ -25,10 +39,10 @@
         Dengan latar belakang kerja lapangan yang terbiasa menjaga ketelitian, alur stok, dan ketepatan waktu, saya berupaya membangun situs web yang sederhana, fungsional, dan mudah diakses.
       </p>
     </main>
-
     <footer class="site-footer">
-      &copy; 2026 Noor Rizal Pahlevi
+      &copy; <span class="copyright-year">2026</span> Noor Rizal Pahlevi
     </footer>
   </div>
+  <script src="script.js"></script>
 </body>
 </html>

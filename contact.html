@@ -3,39 +3,94 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Me — Noor Rizal Pahlevi</title>
+  <title>Contact Me — Noor Rizal Pahlevi</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="page-wrap">
-    <nav class="top-nav">
-      <a href="index.html">Home</a>
-      <a href="cv%20rizal.pdf">Download CV</a>
-      <a href="contact.html">Contact</a>
-      <a href="About.html">About Me</a>
-    </nav>
+    <header class="top-bar">
+      <nav class="bracket-nav" aria-label="Navigasi utama">
+        <a href="index.html">[ HOME ]</a>
+        <a href="projects.html">[ MY PROJECT ]</a>
+        <a href="CV NOOR RIZAL PAHLEVI-NEW.pdf">Download CV</a>
+        <a href="contact.html">[ CONTACT ]</a>
+        <a href="About.html">[ ABOUT ]</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="sketch-btn" id="toggleStyleBtn">Toggle Style</button>
+        <button type="button" class="sketch-btn dots-btn" id="dotsMenuBtn" aria-expanded="false" aria-label="Menu fitur">
+          <span></span><span></span><span></span><span></span>
+        </button>
+        <div class="feature-menu" id="featureMenu">
+          <a href="projects.html">My Project</a>
+          <a href="https://kasir-nr-mart-16.streamlit.app/" target="_blank" rel="noopener">Kasir NR Mart</a>
+          <a href="About.html">About Me</a>
+          <a href="contact.html">Contact Form</a>
+        </div>
+      </div>
+    </header>
 
-   <hr />
+    <main class="sketch-box">
+      <h1>Contact Me</h1>
+      <form id="contactForm" action="https://formsubmit.co/ajax/nrcomputer1604@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Pesan Baru dari Web Portofolio">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
 
-    <div>
-        <h1>Contact Me</h1>
-        <form>
-            <label for="email">Email</label><br />
-            <input type="email" name="email" placeholder="alamat email"/>
-            <br />
-            <label for="message">Pesan</label><br />
-            <textarea name="message" placeholder="Tulis pesan anda..." rows="4" cols="80"></textarea>
-            <br />
-            <br />
-            <input type="submit" value="Kirim" />
-        </form>
-    </div>
+        <div class="form-group">
+          <label for="email">Email Pengirim</label>
+          <input id="email" type="email" name="email" required placeholder="alamat email">
+        </div>
 
-    <hr>
+        <div class="form-group">
+          <label for="pesan">Pesan</label>
+          <textarea id="pesan" name="message" rows="5" required placeholder="Tulis pesan anda..."></textarea>
+        </div>
 
+        <button type="submit" class="sketch-btn" id="submitBtn">Kirim</button>
+        <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+      </form>
+    </main>
     <footer class="site-footer">
-      &copy; 2026 Noor Rizal Pahlevi
+      &copy; <span class="copyright-year">2026</span> Noor Rizal Pahlevi
     </footer>
   </div>
+
+  <script src="script.js"></script>
+  <script>
+    const form = document.getElementById("contactForm");
+    const statusMsg = document.getElementById("statusMsg");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Mengirim...";
+      statusMsg.className = "status-msg";
+      statusMsg.textContent = "";
+
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          headers: { "Accept": "application/json" },
+          body: new FormData(form)
+        });
+        const data = await res.json();
+        if (res.ok && (data.success === "true" || data.success === true)) {
+          statusMsg.className = "status-msg success";
+          statusMsg.textContent = "Pesan terkirim ke nrcomputer1604@gmail.com.";
+          form.reset();
+        } else {
+          throw new Error(data.message || "Gagal mengirim.");
+        }
+      } catch (err) {
+        statusMsg.className = "status-msg error";
+        statusMsg.textContent = "Gagal mengirim. Pastikan web dibuka lewat HTTPS (Vercel) dan email FormSubmit sudah aktif.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Kirim";
+      }
+    });
+  </script>
 </body>
 </html>
