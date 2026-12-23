@@ -1,10 +1,13 @@
 :root {
-  --bg-page: #6f8294;
-  --card-bg: #fffdf0;
-  --nav-bg: #ffd94a;
-  --nav-border: #6b5212;
-  --accent-blue: #163a8a;
-  --text-dark: #1f2937;
+  --paper-bg: #f4efe6;
+  --paper-card: #fbf8f1;
+  --paper-accent: #e8dec8;
+  --ink-dark: #23201d;
+  --ink-muted: #5c554d;
+  --ink-accent: #1d3557;
+  --border-ink: #3a342e;
+  --nav-pill: #efe4c8;
+  --nav-active: #e3c885;
 }
 
 * {
@@ -13,55 +16,68 @@
 
 body {
   margin: 0;
-  padding: 24px 16px 40px;
-  font-family: "Segoe UI", Arial, sans-serif;
-  background-color: var(--bg-page);
-  color: var(--text-dark);
+  padding: 24px 16px 64px;
+  font-family: "Georgia", "Times New Roman", serif;
+  background-color: var(--paper-bg);
+  background-image:
+    radial-gradient(rgba(58, 52, 46, 0.05) 1px, transparent 0),
+    linear-gradient(180deg, #f7f3eb 0%, #efe8da 100%);
+  background-size: 24px 24px, 100% 100%;
+  color: var(--ink-dark);
 }
 
 .page-wrap {
-  max-width: 760px;
+  max-width: 820px;
   margin: 0 auto;
 }
 
-/* Navigasi pil kuning */
 .top-nav {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 20px;
-  padding: 14px 24px;
+  gap: 10px 18px;
+  padding: 12px 20px;
   margin-bottom: 24px;
-  background-color: var(--nav-bg);
-  border: 2px solid var(--nav-border);
+  background-color: var(--nav-pill);
+  border: 1.5px solid var(--border-ink);
   border-radius: 999px;
+  box-shadow: 0 3px 0 var(--border-ink);
 }
 
 .top-nav a {
-  color: var(--text-dark);
+  color: var(--ink-dark);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 4px 10px;
+  border-radius: 999px;
 }
 
-/* Kartu konten utama */
+.top-nav a:hover,
+.top-nav a.active-link {
+  background-color: var(--nav-active);
+  color: var(--ink-accent);
+}
+
 .card {
-  background-color: var(--card-bg);
-  border: 2px solid var(--nav-bg);
-  border-radius: 18px;
-  padding: 28px 32px;
+  background-color: var(--paper-card);
+  border: 1.5px solid var(--border-ink);
+  border-radius: 14px;
+  padding: 26px 30px;
   margin-bottom: 20px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  box-shadow: 4px 4px 0 rgba(58, 52, 46, 0.18);
 }
 
 .card h1,
-.card h2 {
+.card h2,
+.card h3 {
   margin-top: 0;
-  color: var(--accent-blue);
+  color: var(--ink-accent);
 }
 
-/* Paragraf About lurus kanan-kiri */
 .about-text p {
   margin: 0 0 14px;
-  line-height: 1.75;
+  line-height: 1.8;
   text-align: justify;
   text-justify: inter-word;
 }
@@ -70,7 +86,53 @@ body {
   margin-bottom: 0;
 }
 
-/* Form kontak */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.project-item {
+  background-color: var(--paper-accent);
+  border: 1.5px solid var(--border-ink);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-item h3 {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+}
+
+.project-item p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.project-link {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-ink);
+  background-color: var(--paper-card);
+  color: var(--ink-dark);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.project-link:hover {
+  background-color: var(--nav-active);
+}
+
 .form-group {
   margin-bottom: 14px;
 }
@@ -78,25 +140,26 @@ body {
 .form-group label {
   display: block;
   margin-bottom: 6px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .form-group input,
 .form-group textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 10px;
+  border: 1.5px solid var(--border-ink);
+  border-radius: 8px;
+  background-color: #fffdf9;
+  color: var(--ink-dark);
   font-family: inherit;
-  background: #ffffff;
 }
 
 .btn-submit {
   padding: 10px 22px;
-  border: 2px solid var(--nav-border);
+  border: 1.5px solid var(--border-ink);
   border-radius: 999px;
-  background-color: var(--nav-bg);
-  color: var(--text-dark);
+  background-color: var(--nav-active);
+  color: var(--ink-dark);
   font-weight: 700;
   cursor: pointer;
 }
@@ -104,6 +167,40 @@ body {
 .site-footer {
   text-align: center;
   margin-top: 24px;
-  color: #e2e8f0;
+  color: var(--ink-muted);
   font-size: 0.9rem;
+}
+
+.sticker-spongebob {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 78px;
+  height: auto;
+  z-index: 999;
+  pointer-events: none;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-ink);
+  box-shadow: 3px 3px 0 rgba(58, 52, 46, 0.25);
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 16px 12px 72px;
+  }
+
+  .card {
+    padding: 20px 18px;
+  }
+
+  .top-nav {
+    border-radius: 18px;
+    gap: 6px 10px;
+  }
+
+  .sticker-spongebob {
+    width: 60px;
+    right: 12px;
+    bottom: 12px;
+  }
 }
