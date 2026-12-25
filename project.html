@@ -8,50 +8,46 @@
 </head>
 <body>
   <div class="page-wrap">
-    <header class="top-bar top-bar--minimal">
+    <header class="top-bar">
+      <nav class="bracket-nav" aria-label="Navigasi utama">
+        <a href="index.html">[ HOME ]</a>
+        <a href="About.html">[ ABOUT ME ]</a>
+        <a href="contact.html">[ CONTACT ]</a>
+        <a href="download.html">[ DOWNLOAD CV ]</a>
+      </nav>
       <div class="header-actions">
-        <button type="button" class="sketch-btn dots-btn" id="dotsMenuBtn" aria-expanded="false" aria-label="Buka menu">
+        <button type="button" class="btn-ink" id="toggleStyleBtn">Toggle Style</button>
+        <button type="button" class="btn-ink dots-btn" id="dotsMenuBtn" aria-expanded="false" aria-label="Menu fitur">
           <span></span><span></span><span></span><span></span>
         </button>
         <div class="feature-menu" id="featureMenu">
-          <a href="projects.html">My Project</a>    
+          <a href="projects.html">My Project</a>
+          <a href="certificates.html">My Sertifikat</a>
         </div>
       </div>
     </header>
 
-    <main class="sketch-box">
+    <main class="paper-box">
       <h1>My Project</h1>
-      <p class="muted-note">Pilih proyek di bawah untuk melihat detail atau membukanya di tab baru (tidak otomatis dialihkan).</p>
-
-      <ul class="project-list">
-        <li class="project-list-item">
-          <div class="project-list-head">
+      <div class="card-grid">
+        <article class="box-card">
+          <div>
+            <span class="box-tag">Aplikasi Kasir</span>
             <h2>Kasir NR Mart</h2>
-            <span class="badge">Live App</span>
+            <p class="justified-copy">Aplikasi kasir Python &amp; Streamlit dengan pencarian harga otomatis, format struk, stok gudang, dan koneksi MySQL.</p>
           </div>
-          <p class="justified-copy-inline">
-            Aplikasi kasir berbasis Python &amp; Streamlit dengan pencarian harga otomatis, format struk thermal, pencatatan penyimpanan gudang, dan koneksi MySQL.
-          </p>
-          <div class="project-meta">Stack: Python · Streamlit · MySQL</div>
-          <div class="project-actions">
-            <a class="sketch-btn" href="https://kasir-nr-mart-16.streamlit.app/" target="_blank" rel="noopener noreferrer">Buka Kasir NR Mart</a>
-          </div>
-        </li>
+          <a class="btn-ink" href="https://kasir-nr-mart-16.streamlit.app/" target="_blank" rel="noopener noreferrer">Buka Kasir NR Mart</a>
+        </article>
 
-        <li class="project-list-item">
-          <div class="project-list-head">
-            <h2>Web Portofolio Kertas Krim</h2>
-            <span class="badge">Static Web</span>
+        <article class="box-card">
+          <div>
+            <span class="box-tag">Repositori</span>
+            <h2>Web Portofolio</h2>
+            <p class="justified-copy">Kode sumber portofolio kertas krim yang terhubung ke deployment Vercel.</p>
           </div>
-          <p class="justified-copy-inline">
-            Situs profil multi-halaman dengan estetika sketsa hitam-putih, navigasi menu titik 4, dan formulir kontak AJAX terhubung ke FormSubmit.
-          </p>
-          <div class="project-meta">Stack: HTML · CSS · JavaScript · Vercel</div>
-          <div class="project-actions">
-            <a class="sketch-btn" href="https://github.com/hirizal/portofolio.rizalpahlevi" target="_blank" rel="noopener noreferrer">Lihat Repositori</a>
-          </div>
-        </li>
-      </ul>
+          <a class="btn-ink" href="https://github.com/hirizal/portofolio.rizalpahlevi" target="_blank" rel="noopener noreferrer">Lihat GitHub</a>
+        </article>
+      </div>
     </main>
 
     <footer class="site-footer">&copy; <span class="copyright-year">2026</span> Noor Rizal Pahlevi</footer>

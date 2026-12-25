@@ -10,24 +10,24 @@
   <div class="page-wrap">
     <header class="top-bar">
       <nav class="bracket-nav" aria-label="Navigasi utama">
-          <a hrerf="index.html">Home</a>
-          <a href="About.html">About Me</a>
-          <a href="contact.html">Contact</a>
-          <a href="CV NOOR RIZAL PAHLEVI-NEW.pdf">Download CV</a>
-        </div>
+        <a href="index.html">[ HOME ]</a>
+        <a href="About.html">[ ABOUT ME ]</a>
+        <a href="contact.html">[ CONTACT ]</a>
+        <a href="download.html">[ DOWNLOAD CV ]</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="sketch-btn" id="menuStyleBtn">Menu</button>
-        <button type="button" class="sketch-btn dots-btn" id="dotsMenuBtn" aria-expanded="false" aria-label="My Project">
+        <button type="button" class="btn-ink" id="toggleStyleBtn">Toggle Style</button>
+        <button type="button" class="btn-ink dots-btn" id="dotsMenuBtn" aria-expanded="false" aria-label="Menu fitur">
           <span></span><span></span><span></span><span></span>
         </button>
         <div class="feature-menu" id="featureMenu">
           <a href="projects.html">My Project</a>
+          <a href="certificates.html">My Sertifikat</a>
         </div>
       </div>
     </header>
 
-    <main class="sketch-box">
+    <main class="paper-box">
       <h1>Contact Me</h1>
       <form id="contactForm" action="https://formsubmit.co/ajax/nrcomputer1604@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="Pesan Baru dari Web Portofolio">
@@ -44,13 +44,12 @@
           <textarea id="pesan" name="message" rows="5" required placeholder="Tulis pesan anda..."></textarea>
         </div>
 
-        <button type="submit" class="sketch-btn" id="submitBtn">Kirim</button>
+        <button type="submit" class="btn-ink" id="submitBtn">Kirim</button>
         <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
       </form>
     </main>
-    <footer class="site-footer">
-      &copy; <span class="copyright-year">2026</span> Noor Rizal Pahlevi
-    </footer>
+
+    <footer class="site-footer">&copy; <span class="copyright-year">2026</span> Noor Rizal Pahlevi</footer>
   </div>
 
   <script src="script.js"></script>
@@ -82,7 +81,7 @@
         }
       } catch (err) {
         statusMsg.className = "status-msg error";
-        statusMsg.textContent = "Gagal mengirim. Pastikan web dibuka lewat HTTPS (Vercel) dan email FormSubmit sudah aktif.";
+        statusMsg.textContent = "Gagal mengirim. Pastikan web diakses lewat HTTPS (Vercel) dan email FormSubmit sudah aktif.";
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "Kirim";

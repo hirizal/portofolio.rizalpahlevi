@@ -1,16 +1,16 @@
 (function () {
-  const currentFile = window.location.pathname.split("/").pop() || "index.html";
+  const currentFile = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
   document.querySelectorAll(".bracket-nav a").forEach((link) => {
-    const href = link.getAttribute("href");
-    if (href && href.toLowerCase() === currentFile.toLowerCase()) {
+    const href = (link.getAttribute("href") || "").split("/").pop().toLowerCase();
+    if (href && href === currentFile) {
       link.classList.add("active-link");
     }
   });
 
-  const toggleBtn = document.getElementById("toggleStyleBtn");
   if (localStorage.getItem("portfolioStyle") === "clean") {
     document.body.classList.add("clean-style");
   }
+  const toggleBtn = document.getElementById("toggleStyleBtn");
   if (toggleBtn) {
     toggleBtn.addEventListener("click", () => {
       const isClean = document.body.classList.toggle("clean-style");
