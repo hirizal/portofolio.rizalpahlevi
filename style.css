@@ -349,3 +349,72 @@ body.clean-style .sketch-btn {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.top-bar--minimal {
+  justify-content: flex-end;
+}
+
+.muted-note {
+  color: var(--ink-muted);
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.project-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.project-list-item {
+  border: 1.8px solid var(--border);
+  border-radius: 10px 4px 12px 6px;
+  padding: 16px 18px;
+  background-color: var(--paper);
+  box-shadow: 2px 3px 0 var(--border);
+}
+
+.project-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.project-list-head h2 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--paper-card);
+  white-space: nowrap;
+}
+
+.justified-copy-inline {
+  margin: 0 0 8px;
+  line-height: 1.7;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.project-meta {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

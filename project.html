@@ -8,68 +8,56 @@
 </head>
 <body>
   <div class="page-wrap">
-    <header class="top-bar">
-      <nav class="bracket-nav" aria-label="Navigasi utama">
-        <a href="index.html">[ HOME ]</a>
-        <a href="projects.html">[ MY PROJECT ]</a>
-        <a href="CV NOOR RIZAL PAHLEVI-NEW.pdf">Download CV</a>
-        <a href="contact.html">[ CONTACT ]</a>
-        <a href="About.html">[ ABOUT ]</a>
-      </nav>
+    <header class="top-bar top-bar--minimal">
       <div class="header-actions">
-        <button type="button" class="sketch-btn" id="toggleStyleBtn">Toggle Style</button>
-        <button type="button" class="sketch-btn dots-btn" id="dotsMenuBtn" aria-expanded="false" aria-label="Menu fitur">
+        <button type="button" class="sketch-btn dots-btn" id="dotsMenuBtn" aria-expanded="false" aria-label="Buka menu">
           <span></span><span></span><span></span><span></span>
         </button>
         <div class="feature-menu" id="featureMenu">
-          <a href="projects.html">My Project</a>
-          <a href="https://kasir-nr-mart-16.streamlit.app/" target="_blank" rel="noopener">Kasir NR Mart</a>
+          <a href="index.html">Home</a>
           <a href="About.html">About Me</a>
-          <a href="contact.html">Contact Form</a>
+          <a href="contact.html">Contact</a>
+          <a href="CV NOOR RIZAL PAHLEVI-NEW.pdf">[ Download CV ]</a>
         </div>
       </div>
     </header>
 
     <main class="sketch-box">
       <h1>My Project</h1>
-      <div class="project-grid">
-        <article class="project-card">
-          <h3>Kasir NR Mart</h3>
-          <p>Aplikasi kasir Python &amp; Streamlit dengan pencarian harga otomatis, struk, stok gudang, dan MySQL.</p>
-          <a class="sketch-btn" href="https://kasir-nr-mart-16.streamlit.app/" target="_blank" rel="noopener">Buka Aplikasi</a>
-        </article>
-        <article class="project-card">
-          <h3>Web Portofolio</h3>
-          <p>Repositori utama di GitHub yang terhubung otomatis ke deployment Vercel.</p>
-          <a class="sketch-btn" href="https://github.com/hirizal/portofolio.rizalpahlevi" target="_blank" rel="noopener">Lihat Repo</a>
-        </article>
-      </div>
+      <p class="muted-note">Pilih proyek di bawah untuk melihat detail atau membukanya di tab baru (tidak otomatis dialihkan).</p>
+
+      <ul class="project-list">
+        <li class="project-list-item">
+          <div class="project-list-head">
+            <h2>Kasir NR Mart</h2>
+            <span class="badge">Live App</span>
+          </div>
+          <p class="justified-copy-inline">
+            Aplikasi kasir berbasis Python &amp; Streamlit dengan pencarian harga otomatis, format struk thermal, pencatatan penyimpanan gudang, dan koneksi MySQL.
+          </p>
+          <div class="project-meta">Stack: Python · Streamlit · MySQL</div>
+          <div class="project-actions">
+            <a class="sketch-btn" href="https://kasir-nr-mart-16.streamlit.app/" target="_blank" rel="noopener noreferrer">Buka Kasir NR Mart</a>
+          </div>
+        </li>
+
+        <li class="project-list-item">
+          <div class="project-list-head">
+            <h2>Web Portofolio Kertas Krim</h2>
+            <span class="badge">Static Web</span>
+          </div>
+          <p class="justified-copy-inline">
+            Situs profil multi-halaman dengan estetika sketsa hitam-putih, navigasi menu titik 4, dan formulir kontak AJAX terhubung ke FormSubmit.
+          </p>
+          <div class="project-meta">Stack: HTML · CSS · JavaScript · Vercel</div>
+          <div class="project-actions">
+            <a class="sketch-btn" href="https://github.com/hirizal/portofolio.rizalpahlevi" target="_blank" rel="noopener noreferrer">Lihat Repositori</a>
+          </div>
+        </li>
+      </ul>
     </main>
 
-    <section class="sketch-box" aria-label="Ilustrasi sketsa">
-      <div class="doodle-grid">
-        <div class="doodle-item">
-          <img src="nongkrong-bw.jpg" alt="Sketsa orang nongkrong">
-          <span>Nongkrong</span>
-        </div>
-        <div class="doodle-item">
-          <img src="spongebob-bw.jpg" alt="Sketsa SpongeBob">
-          <span>SpongeBob</span>
-        </div>
-        <div class="doodle-item">
-          <img src="tuankrab-bw.jpg" alt="Sketsa Tuan Krab">
-          <span>Tuan Krab</span>
-        </div>
-        <div class="doodle-item">
-          <img src="plankton-hero-bw.jpg" alt="Sketsa Plankton Hero">
-          <span>Plankton Hero</span>
-        </div>
-      </div>
-    </section>
-
-    <footer class="site-footer">
-      &copy; <span class="copyright-year">2026</span> Noor Rizal Pahlevi
-    </footer>
+    <footer class="site-footer">&copy; <span class="copyright-year">2026</span> Noor Rizal Pahlevi</footer>
   </div>
   <script src="script.js"></script>
 </body>
