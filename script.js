@@ -18,42 +18,52 @@
     });
   }
 
-  const dotsBtn = document.getElementById("dotsMenuBtn");
-  const featureMenu = document.getElementById("featureMenu");
-  let backdrop = document.getElementById("menuBackdrop");
+const dotsBtn = document.getElementById("dotsMenuBtn");
+const featureMenu = document.getElementById("featureMenu");
+let backdrop = document.getElementById("menuBackdrop");
 
-  if (!backdrop && featureMenu) {
-    backdrop = document.createElement("div");
-    backdrop.id = "menuBackdrop";
-    backdrop.className = "menu-backdrop";
-    document.body.appendChild(backdrop);
+if (!backdrop && featureMenu) {
+  backdrop = document.createElement("div");
+  backdrop.id = "menuBackdrop";
+  backdrop.className = "menu-backdrop";
+  document.body.appendChild(backdrop);
+}
+
+function closeMenu() {
+  if (!featureMenu || !dotsBtn) return;
+  featureMenu.classList.remove("open");
+  if (backdrop) backdrop.classList.remove("open");
+  dotsBtn.setAttribute("aria-expanded", "false");
+}
+
+if (dotsBtn && featureMenu) {
+  dotsBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const willOpen = !featureMenu.classList.contains("open");
+    featureMenu.classList.toggle("open", willOpen);
+    if (backdrop) backdrop.classList.toggle("open", willOpen);
+    dotsBtn.setAttribute("aria-expanded", String(willOpen));
+  });
+
+  // Biarkan klik pada <a> jalan normal; tutup menu setelahnya
+  featureMenu.addEventListener("click", (e) => {
+    const link = e.target.closest("a");
+    if (link) {
+      setTimeout(closeMenu, 0);
+    }
+  });
+
+  if (backdrop) {
+    backdrop.addEventListener("click", closeMenu);
   }
 
-  function closeMenu() {
-    if (!featureMenu || !dotsBtn) return;
-    featureMenu.classList.remove("open");
-    if (backdrop) backdrop.classList.remove("open");
-    dotsBtn.setAttribute("aria-expanded", "false");
-  }
+  document.addEventListener("click", (e) => {
+    if (!featureMenu.contains(e.target) && !dotsBtn.contains(e.target)) {
+      closeMenu();
+    }
+  });
 
-  if (dotsBtn && featureMenu) {
-    dotsBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const willOpen = !featureMenu.classList.contains("open");
-      featureMenu.classList.toggle("open", willOpen);
-      if (backdrop) backdrop.classList.toggle("open", willOpen);
-      dotsBtn.setAttribute("aria-expanded", String(willOpen));
-    });
-
-    if (backdrop) backdrop.addEventListener("click", closeMenu);
-    featureMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeMenu();
-    });
-  }
-
-  const yearEl = document.querySelector(".copyright-year");
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
-})();
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenu();
+  });
+}

@@ -131,10 +131,12 @@ body {
   inset: 0;
   background: rgba(30, 28, 26, 0.25);
   z-index: 990;
+  pointer-events: none;
 }
 
 .menu-backdrop.open {
   display: block;
+  pointer-events: auto;
 }
 
 .feature-menu {
