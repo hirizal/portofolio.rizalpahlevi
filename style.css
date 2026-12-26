@@ -6,47 +6,50 @@
   --border: #23201d;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html,
 body {
+  width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
-  padding: 20px 14px 56px;
+  padding: 18px 14px 56px;
   font-family: "Courier New", Courier, monospace;
   background-color: var(--paper);
   background-image: radial-gradient(rgba(30, 28, 26, 0.05) 1px, transparent 0);
   background-size: 20px 20px;
   color: var(--ink);
+  line-height: 1.65;
 }
 
 .page-wrap {
-  max-width: 650px;
   width: 100%;
+  max-width: 720px;
   margin: 0 auto;
 }
 
-/* Navbar tetap di atas (sticky) & tidak pernah hilang */
+/* Navbar tetap di atas */
 .top-bar {
   position: sticky;
   top: 8px;
-  z-index: 100;
+  z-index: 200;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 12px 16px;
-  margin-bottom: 22px;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
   background-color: var(--paper-card);
   border: 2px solid var(--border);
-  border-radius: 6px 14px 4px 12px / 12px 4px 14px 6px;
+  border-radius: 8px 12px 6px 10px;
   box-shadow: 3px 3px 0 var(--border);
 }
 
@@ -54,7 +57,8 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 10px;
+  gap: 4px 8px;
+  flex: 1 1 auto;
   min-width: 0;
 }
 
@@ -62,7 +66,7 @@ body {
   color: var(--ink);
   text-decoration: none;
   font-weight: 700;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   padding: 4px 6px;
   border-bottom: 1.5px dashed transparent;
   white-space: nowrap;
@@ -77,23 +81,24 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  position: relative;
   flex-shrink: 0;
 }
 
 .sketch-btn {
-  padding: 8px 14px;
+  padding: 7px 12px;
   font-family: inherit;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--ink);
   background-color: var(--paper-card);
   border: 1.8px solid var(--border);
-  border-radius: 6px 10px 5px 9px;
+  border-radius: 8px;
   box-shadow: 2px 2px 0 var(--border);
   cursor: pointer;
   text-decoration: none;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .sketch-btn:hover {
@@ -102,8 +107,8 @@ body {
 
 /* Tombol titik 4 */
 .dots-btn {
-  width: 27px;
-  height: 27px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, 6px);
@@ -119,50 +124,65 @@ body {
   background-color: var(--border);
 }
 
+/* Backdrop & Menu Dropdown (aman di Desktop & HP) */
+.menu-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 28, 26, 0.25);
+  z-index: 990;
+}
+
+.menu-backdrop.open {
+  display: block;
+}
+
 .feature-menu {
   display: none;
-  position: absolute;
-  right: 0;
-  top: 46px;
-  min-width: 195px;
+  position: fixed;
+  top: 72px;
+  right: max(14px, calc((100vw - 720px) / 2 + 14px));
+  width: 220px;
+  max-width: calc(100vw - 28px);
   background-color: var(--paper-card);
   border: 2px solid var(--border);
-  border-radius: 8px;
-  box-shadow: 3px 4px 0 var(--border);
-  padding: 6px;
-  z-index: 150;
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--border);
+  padding: 8px;
+  z-index: 1000;
 }
 
 .feature-menu.open {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .feature-menu a {
   color: var(--ink);
   text-decoration: none;
-  padding: 9px 12px;
-  font-size: 0.88rem;
+  padding: 11px 14px;
+  font-size: 0.92rem;
   font-weight: 700;
-  border-radius: 6px;
+  border-radius: 7px;
+  border: 1.5px dashed transparent;
 }
 
 .feature-menu a:hover {
   background-color: var(--paper);
-  outline: 1px dashed var(--border);
+  border-color: var(--border);
 }
 
-/* Kartu Buku Gambar */
+/* Kartu Konten */
 .sketch-box {
   background-color: var(--paper-card);
   border: 2px solid var(--border);
-  border-radius: 4px 12px 6px 10px / 10px 6px 12px 4px;
+  border-radius: 8px 12px 8px 10px;
   box-shadow: 3px 4px 0 var(--border);
-  padding: 24px 26px;
-  margin-bottom: 20px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .sketch-box h1,
@@ -176,10 +196,10 @@ body {
 }
 
 .avatar-ring {
-  width: 146px;
-  height: 146px;
+  width: 136px;
+  height: 136px;
   margin: 0 auto 14px;
-  padding: 6px;
+  padding: 5px;
   border-radius: 50%;
   border: 2px dashed var(--border);
 }
@@ -188,8 +208,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 70%;
-  filter: contrast(1.1);
+  border-radius: 50%;
 }
 
 .justified-copy p {
@@ -199,23 +218,40 @@ body {
   text-justify: inter-word;
 }
 
-/* Grid kotak Project & Sertifikat */
-.card-grid {
+/* Grid Project & Skill */
+.card-grid,
+.skill-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.box-card,
+.skill-shape {
+  background-color: var(--paper);
+  border: 1.8px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 2px 3px 0 var(--border);
+  padding: 16px;
 }
 
 .box-card {
-  background-color: var(--paper);
-  border: 2px solid var(--border);
-  border-radius: 10px 4px 12px 6px;
-  box-shadow: 3px 3px 0 var(--border);
-  padding: 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
+}
+
+.skill-shape {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.skill-shape small {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-muted);
+  font-weight: 400;
 }
 
 .box-tag {
@@ -229,31 +265,6 @@ body {
   margin-bottom: 8px;
 }
 
-/* Skill kotak shape */
-.skill-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
-}
-
-.skill-shape {
-  background-color: var(--paper);
-  border: 1.8px solid var(--border);
-  border-radius: 12px 4px 14px 6px / 6px 14px 4px 12px;
-  box-shadow: 2px 3px 0 var(--border);
-  padding: 14px 16px;
-  font-weight: 700;
-  font-size: 0.9rem;
-}
-
-.skill-shape small {
-  display: block;
-  margin-top: 4px;
-  color: var(--ink-muted);
-  font-weight: 400;
-}
-
-/* Sosial media */
 .social-row {
   display: flex;
   flex-wrap: wrap;
@@ -263,9 +274,6 @@ body {
 }
 
 .social-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   padding: 8px 14px;
   border: 1.8px solid var(--border);
   border-radius: 999px;
@@ -277,75 +285,7 @@ body {
   box-shadow: 2px 2px 0 var(--border);
 }
 
-/* Form Kontak */
-.form-group {
-  margin-bottom: 14px;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 6px;
-  font-weight: 700;
-}
-
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  padding: 10px 12px;
-  font-family: inherit;
-  color: var(--ink);
-  background-color: var(--paper);
-  border: 1.8px solid var(--border);
-  border-radius: 6px;
-}
-
-.status-msg {
-  margin-top: 12px;
-  padding: 10px 12px;
-  border: 1.8px solid var(--border);
-  border-radius: 6px;
-  font-weight: 700;
-  display: none;
-}
-
-.status-msg.success,
-.status-msg.error {
-  display: block;
-  background-color: var(--paper);
-}
-
-/* Strip Sketsa B&W */
-.doodle-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.doodle-item {
-  border: 1.5px dashed var(--border);
-  border-radius: 10px;
-  padding: 10px;
-  text-align: center;
-  background-color: var(--paper);
-}
-
-.doodle-item img {
-  width: 100%;
-  max-width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  display: block;
-  filter: grayscale(100%) contrast(1.2);
-}
-
-.doodle-item span {
-  display: block;
-  margin-top: 6px;
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-/* Clean Style toggle */
+/* Mode Clean */
 body.clean-style {
   background-image: none;
 }
@@ -355,8 +295,8 @@ body.clean-style .sketch-box,
 body.clean-style .box-card,
 body.clean-style .skill-shape,
 body.clean-style .social-link,
-body.clean-style .sketch-btn {
-  border-radius: 10px;
+body.clean-style .sketch-btn,
+body.clean-style .feature-menu {
   box-shadow: none;
 }
 
@@ -364,28 +304,55 @@ body.clean-style .sketch-btn {
   text-align: center;
   margin-top: 22px;
   color: var(--ink-muted);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
 }
 
-@media (max-width: 600px) {
-  .doodle-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 500px) {
+/* KHUSUS HP */
+@media (max-width: 640px) {
   body {
-    padding: 12px 10px 44px;
-    font-size: 14px;
+    padding: 10px 10px 44px;
+    font-size: 13.5px;
   }
 
   .top-bar {
-    padding: 10px 12px;
+    top: 6px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  /* 4 link rapi 2x2 di kiri, titik 4 tetap sejajar di kanan */
+  .bracket-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 6px;
   }
 
   .bracket-nav a {
-    font-size: 0.76rem;
-    padding: 3px 4px;
+    font-size: 0.72rem;
+    padding: 4px 5px;
+    text-align: center;
+  }
+
+  .dots-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Menu titik 4 selalu di tengah layar HP, tidak pernah terpotong */
+  .feature-menu {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    width: min(88vw, 320px);
+    max-width: 88vw;
+    padding: 12px;
+  }
+
+  .feature-menu a {
+    padding: 14px 16px;
+    font-size: 1rem;
+    text-align: center;
   }
 
   .sketch-box {
@@ -395,6 +362,11 @@ body.clean-style .sketch-btn {
   .avatar-ring {
     width: 112px;
     height: 112px;
+  }
+
+  .justified-copy p {
+    text-align: left;
+    hyphens: none;
   }
 
   .card-grid,
